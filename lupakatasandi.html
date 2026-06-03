@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lupa Kata Sandi - Nadane</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="forgotPw.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        /* Gradasi dari kiri (terang #E7D3A5) ke kanan (gelap #D4AB63) */
+        background: linear-gradient(to right, #e7d3a5, #d4ab63);
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Pengaturan Layout Utama */
+      .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 1200px;
+        padding: 40px;
+        gap: 80px;
+      }
+
+      /* Wadah Logo Belah Ketupat / Wayang */
+      .logo-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .logo-container img {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        object-fit: contain;
+      }
+
+      /* Wadah Putih (Card) */
+     .login-container {
+        background: #fff;
+        border-radius: 24px;
+        border: 1px solid #000000; /* Tambahan stroke hitam sesuai Figma */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        padding: 50px 40px;
+        width: 100%;
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Styling Wadah Icon SVG dari Figma */
+      .icon-header {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Mengatur ukuran tampilan file SVG agar presisi */
+      .icon-header img {
+        width: 44px; /* Sesuaikan ukuran ini dengan ukuran komponen di Figma-mu jika perlu */
+        height: auto;
+      }
+
+      .login-container h2 {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+        color: #b34949;
+        margin: 0 0 12px 0;
+      }
+
+      .login-container p {
+        text-align: center;
+        font-size: 13px;
+        color: #333333;
+        line-height: 1.6;
+        margin: 0 0 24px 0;
+        max-width: 320px;
+      }
+
+      form {
+        width: 100%;
+      }
+
+      .form-group {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        text-align: left;
+        margin-bottom: 8px;
+        color: #000000;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Kolom Input Email */
+      .form-group input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .form-group input::placeholder {
+        color: #b3b3b3;
+      }
+
+      .form-group input:focus {
+        border-color: #b34949;
+      }
+
+      /* Tombol Kirim Email Cokelat Kemerahan */
+      .btn-submit {
+        background-color: #b34949;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        width: 100%;
+        font-weight: 500;
+        font-size: 14px;
+        font-family: "Poppins", sans-serif;
+        transition: background-color 0.2s;
+        margin-top: 10px;
+        margin-bottom: 40px; 
+      }
+
+      .btn-submit:hover {
+        background-color: #9c3f3f;
+      }
+
+      /* Teks Kembali ke Login */
+      .btn-back {
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .btn-back a {
+        color: #838383;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .btn-back a:hover {
+        color: #555555;
+      }
+
+      /* Responsif untuk Layar Tablet dan HP */
+      @media (max-width: 992px) {
+        .container {
+          gap: 40px;
+          padding: 24px;
+        }
+        .logo-container img {
+          max-width: 350px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+          gap: 30px;
+        }
+        .logo-container img {
+          max-width: 250px;
+        }
+        .login-container {
+          padding: 40px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      
+      <div class="logo-container">
+        <img src="images/NADANE.png" alt="Logo Nadane" />
+      </div>
+
+      <div class="login-container">
+        
+        <div class="icon-header">
+          <img src="images/katasandi.svg" alt="Icon Lupa Kata Sandi" />
+        </div>
+
+        <h2>Lupa Kata Sandi?</h2>
+        <p>
+          Masukkan alamat email Anda di bawah ini dan kami akan mengirimkan
+          tautan untuk mengatur ulang kata sandi Anda
+        </p>
+
+        <form action="#">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Masukkan email"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-submit">Kirim email</button>
+        </form>
+
+        <div class="btn-back">
+          <a href="loginuser.html">Kembali ke Login</a>
+        </div>
+        
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        :root {
+  --bg: #fff;
+  --color-title: #9a3b3b;
+  --color: #111827;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins";
+  background-color: var(--bg);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 0 20px;
+  gap: 40px;
+}
+
+/* Gambar */
+.gambar {
+  padding-bottom: 20px;
+}
+
+/* Title */
+.title h2 {
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+
+/* Subtitle */
+.sub-judul p {
+  color: var(--color);
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Button Wrapper */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Button 1 */
+.btn1 button {
+  background: #b04545;
+  color: white;
+  padding: 12px 50px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+/* Button 2 */
+.btn2 button {
+  background: #f9f4e4;
+  color: var(--color);
+  padding: 12px 50px;
+  border: 1px solid #d9d9d9;
+  border-radius: 15px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+/* Hover */
+button:hover {
+  background-color: #c74f4f;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+    </style>
+    <link rel="stylesheet" href="logout.html" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <section>
+        <div>
+          <div class="gambar">
+            <img
+              src="images/verifikasi.svg"
+              alt="IconSuksesLogout"
+            />
+          </div>
+
+          <div class="title">
+            <h2>Anda Telah Berhasil Keluar Dari Akun</h2>
+          </div>
+
+          <div class="sub-judul">
+            <p>
+              Terimakasih Telah Mengunjungi Nadane. Kami harap anda kembali
+              lagi!
+            </p>
+          </div>
+        </div>
+
+      <div class="btn-group">
+  <div class="btn1">
+    <a href="homepage.html"><button>Kembali ke Beranda</button></a>
+  </div>
+  <div class="btn2">
+    <a href="loginuser.html"><button>Masuk Kembali</button></a>
+  </div>
+</div>
+      </section>
+    </div>
+  </body>
+</html>

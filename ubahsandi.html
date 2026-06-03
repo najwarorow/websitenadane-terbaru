@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Edit Kata Sandi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7efdf;
+      color: #7a3a2a;
+    }
+
+    header {
+      background: #ffffff;
+      width: 100%;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      box-sizing: border-box;
+    }
+
+    /* 1. UKURAN LOGO */
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 180px; 
+      height: auto;
+    }
+
+    /* 2. MENU NAVIGASI */
+    .nav-menu {
+      margin-left: auto; 
+      margin-right: 40px; 
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu ul li a {
+      color: #424e60;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: color 0.3s ease, font-weight 0.2s ease;
+    }
+
+    /* INDIKATOR HALAMAN AKTIF */
+    .nav-menu ul li a.active {
+      font-weight: 700; 
+      color: #2c3e50;    
+    }
+
+    /* 3. CONTAINER SEARCH BAR */
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 350px; 
+      height: 46px;
+      background-color: #f7f9fa; 
+      border: 1.5px solid #a0aab5; 
+      border-radius: 23px; 
+      padding: 0 6px 0 20px; 
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efek interaktif saat fokus */
+    .search-wrapper:focus-within {
+      border-color: #dbb13b; 
+      box-shadow: 0 0 8px rgba(219, 177, 59, 0.2);
+      background-color: #ffffff;
+    }
+
+    .search-wrapper .search-input {
+      width: 100%;
+      border: none;
+      outline: none; 
+      font-size: 15px;
+      color: #2c3e50;
+      background: transparent;
+      cursor: text;
+    }
+
+    /* TOMBOL SEARCH BULAT DI DALAM CONTAINER */
+    .search-wrapper .search-button {
+      border: none;
+      background-color: #dbb13b; 
+      width: 34px; 
+      height: 34px;
+      border-radius: 50%; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-wrapper .search-button:hover {
+      background-color: #c59d2f;
+    }
+
+    .search-wrapper .search-button img {
+      width: 16px;
+      height: 16px;
+      filter: brightness(0) invert(1); 
+    }
+
+    /* 4. AREA IKON KANAN */
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+      margin-left: auto; 
+    }
+
+    .nav-icons .icon-link {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-icons img {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .nav-icons .menu-icon {
+      display: none; 
+    }
+
+    /* --- RESPONSIVE LAYAR TABLET & HP --- */
+    @media (max-width: 1024px) {
+      .search-wrapper {
+        width: 250px; 
+      }
+    }
+
+    @media (max-width: 992px) {
+      header {
+        padding: 10px 15px;
+        gap: 8px;          
+      }
+
+      .logo img {
+        width: 110px;      
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        margin: 0;
+        display: none;
+      }
+
+      .nav-menu.active {
+        display: block; 
+      }
+
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+
+      .search-wrapper {
+        width: auto;        
+        flex-grow: 1;       
+        height: 38px;       
+        margin: 0 8px;      
+        padding: 0 4px 0 12px;
+      }
+
+      .search-wrapper .search-input {
+        font-size: 13px;    
+      }
+
+      .search-wrapper .search-button {
+        width: 30px;
+        height: 30px;
+      }
+
+      .search-wrapper .search-button img {
+        width: 13px;
+        height: 13px;
+      }
+
+      .nav-icons {
+        gap: 12px;      
+        margin-left: 0;     
+      }
+
+      .nav-icons img {
+        width: 22px;     
+        height: 22px;
+      }
+
+      .nav-icons .menu-icon {
+        display: block;
+        order: 1;          
+      }
+    }
+
+    /* Kontainer utama untuk menengahkan semua konten */
+    .container {
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h2 {
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #793737;
+    }
+
+    /* Profil user */
+    .user-profile {
+      background-color: #faf7f2;
+      padding: 20px 30px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+      margin-bottom: 30px;
+    }
+
+    .user-profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 20px;
+      position: relative;
+    }
+
+    .edit-icon {
+      position: absolute;
+      bottom: 5px;
+      left: 60px;
+      background: #d7a16a;
+      border-radius: 50%;
+      border: 2px solid white;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .user-info strong {
+      font-size: 1.2rem;
+      color: #1f1f1f;
+    }
+    .user-info email {
+      font-size: 0.9rem;
+      color: #6a6a6a;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Wrapper untuk bagian ubah kata sandi dan pengaturan akun */
+    .bottom-section {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* Form ubah kata sandi */
+    .password-change {
+      background-color: #faf7f2;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+      flex: 1 1 450px;
+      min-width: 300px;
+    }
+
+    .password-change h3 {
+      color: #caa548;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #ccc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      outline-color: #caa548;
+      border-color: #caa548;
+    }
+
+    /* Tanda centang hijau saat valid */
+    .input-valid {
+      border-color: #458d41;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="green" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 14l-4-4 1.41-1.41L7 11.17l8.59-8.59L17 4l-10 10z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 20px 20px;
+    }
+
+    /* PERBAIKAN: Kontainer tombol agar berada di kanan sesuai Figma */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end; /* Memaksa ke ujung kanan */
+      gap: 10px;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .btn {
+      padding: 10px 38px;
+      border-radius: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+      margin-right: 0; /* Dinonaktifkan karena sudah diatur gap */
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9a3b3b, #7a2e2e);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #7a2e2e;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: #574847;
+      border: 1.5px solid #793737;
+    }
+    .btn-secondary:hover {
+      background-color: #9a3b3b;
+      color: #fff;
+    }
+
+    /* PERBAIKAN: Sidebar pengaturan akun kustom Figma */
+    .account-settings {
+      background-color: #faf7f2;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+      padding: 20px 0 10px 0; /* Padding kanan-kiri di-nolkan agar garis penuh */
+      width: 250px;
+      min-width: 230px;
+      font-weight: 600;
+      flex-shrink: 0;
+      height: fit-content;
+      overflow: hidden;
+    }
+
+    .account-settings h4 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      padding: 0 15px; /* Tetap beri jarak aman untuk judul */
+      color: #000;
+    }
+
+    .account-settings a {
+      text-decoration: none;
+      color: #4a4a4a; /* Warna teks abu-abu gelap sesuai Figma */
+      padding: 12px 15px; /* Padding dipindah ke sini agar garis horizontal penuh */
+      border-top: 1px solid #ddd; /* Pembatas penuh atas */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .account-settings a:last-child {
+      border-bottom: none;
+    }
+
+    /* Desain panah tebal hitam */
+    .account-settings a .icon {
+      font-weight: 900;
+      color: #000000;
+      font-size: 1.1rem;
+    }
+
+    .account-settings a:hover:not(.logout-link) {
+      background-color: #eae1d4;
+      color: #000000;
+    }
+
+    /* Style khusus baris keluar */
+    .account-settings a.logout-link {
+      color: #b73939 !important;
+    }
+
+    .account-settings a.logout-link:hover {
+      background-color: #fcebeb;
+    }
+
+    /* Icon logout kustom */
+    .logout-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #b73939;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+
+    /* FOOTER */
+    footer.site-footer {
+      margin-top: 80px;
+      padding: 40px 100px 20px;
+      background: #832A2A;
+      border-top: 1px solid rgba(16, 24, 40, 0.05);
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer-logo img {
+      width: 150px;
+      height: auto;
+      margin-bottom: 12px;
+    }
+
+    .footer-col small {
+      display: block;
+      font-size: 11px;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .footer-col h6 {
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-col a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #FAF7F7;
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: #FF9F03;
+      text-decoration: none;
+    }
+
+    .footer-col a i {
+      font-size: 16px;
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      border-top: 1px solid rgba(16, 24, 40, 0.1);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #FAF7F7;
+    }
+
+    .footer-bottom a {
+      color: #76C3FF;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .article-section {
+        padding: 30px 40px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      main.article-section {
+        flex-direction: column;
+        padding: 20px 24px;
+      }
+      .image-column,
+      .text-column {
+        max-width: 100%;
+      }
+      .small-images {
+        flex-direction: row;
+        flex-wrap: nowrap;
+      }
+      .small-image {
+        width: 48%;
+        height: auto;
+      }
+      .main-image {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-menu ul {
+        gap: 15px;
+      }
+      .nav-icons img {
+        width: 24px;
+        height: 18px;
+      }
+      .nav-button {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+      }
+    }
+    footer.site-footer {
+      padding: 30px 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="homepage.html">
+        <img src="images/NADANE.png" alt="Logo NADANE" />
+      </a>
+    </div>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="homepage.html" class="active">Beranda</a></li>
+        <li><a href="Katalog.html">Katalog</a></li>
+        <li><a href="tentangkami.html">Tentang Kami</a></li>
+        <li><a href="Bantuan.html">Bantuan</a></li>
+      </ul>
+    </nav>
+
+    <form class="search-wrapper" role="search" aria-label="Pencarian produk">
+      <input type="search" class="search-input" placeholder="Cari produk..." aria-label="Cari produk" name="search" autocomplete="off" />
+      <button type="submit" class="search-button" aria-label="Cari">
+        <img src="images/search.svg" alt="Icon pencarian" />
+      </button>
+    </form>
+
+    <div class="nav-icons">
+      <a href="keranjang.html" class="icon-link">
+        <img src="images/keranjang.svg" alt="Keranjang" />
+      </a>
+      <a href="profile.html" class="icon-link">
+        <img src="images/profile.svg" alt="Profil" />
+      </a>
+      <img src="images/hamburger.svg" alt="Menu" class="menu-icon" />
+    </div>
+  </header>
+
+  <script>
+    // 1. Deteksi Halaman Aktif Otomatis Berdasarkan URL
+    const currentUrl = window.location.href;
+    const navLinks = document.querySelectorAll('.nav-menu ul li a');
+
+    navLinks.forEach(link => {
+      if (currentUrl.includes(link.getAttribute('href'))) {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+
+    // 2. Tombol Hamburger Menu (Mobile)
+    const menuIcon = document.querySelector('.menu-icon');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (menuIcon && navMenu) {
+      menuIcon.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+    }
+
+    // 3. Fitur Mengetik & Menekan Enter/Tombol Cari
+    const searchForm = document.querySelector('.search-wrapper');
+    if (searchForm) {
+      const searchInput = searchForm.querySelector('.search-input');
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault(); 
+        const query = searchInput.value.trim();
+        
+        if (query) {
+          alert(`Mencari produk: "${query}"`);
+        }
+      });
+    }
+  </script>
+
+  <div class="container">
+    <h2>Profil Pengguna</h2>
+
+    <div class="user-profile">
+      <div style="position: relative;">
+        <img src="https://randomuser.me/api/portraits/women/79.jpg" alt="Foto User" />
+        <div class="edit-icon" title="Edit Foto">✎</div>
+      </div>
+      <div class="user-info">
+        <strong>Arum Wening Sari</strong>
+        <email>arumwening@gmail.com</email>
+      </div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="password-change">
+        <h3>Ubah Kata Sandi</h3>
+        <form id="passwordForm">
+          <div class="form-group">
+            <label for="oldPassword">Kata Sandi Lama</label>
+            <input type="password" id="oldPassword" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">Kata Sandi Baru</label>
+            <input type="password" id="newPassword" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Konfirmasi Kata Sandi Baru</label>
+            <input type="password" id="confirmPassword" required minlength="6" placeholder="Konfirmasi Kata Sandi Baru" />
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            <button type="reset" class="btn btn-secondary">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="account-settings">
+        <h4>Pengaturan Akun</h4>
+        <a href="daftarpenjual1.html" onclick="alert('Menu menjadi penjual');">Menjadi penjual <span class="icon">→</span></a>
+        <a href="dashboardProfilUser.html" onclick="alert('Menu edit profil');">Edit Profil <span class="icon">→</span></a>
+        <a href="logout.html" class="logout-link" onclick="alert('Keluar dari akun');">
+          Keluar 
+          <span class="logout-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M14 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8" />
+              <polyline points="10 12 20 12 16 16 20 12 16 8" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const oldPasswordInput = document.getElementById('oldPassword');
+    const newPasswordInput = document.getElementById('newPassword');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const form = document.getElementById('passwordForm');
+
+    function validateInput(inputElement, condition) {
+      if (condition) {
+        inputElement.classList.add('input-valid');
+      } else {
+        inputElement.classList.remove('input-valid');
+      }
+    }
+
+    function validatePasswords() {
+      const oldPass = oldPasswordInput.value.trim();
+      const newPass = newPasswordInput.value.trim();
+      const confirmPass = confirmPasswordInput.value.trim();
+
+      validateInput(oldPasswordInput, oldPass.length >= 6);
+      validateInput(newPasswordInput, newPass.length >= 6);
+      validateInput(confirmPasswordInput, newPass && confirmPass === newPass);
+
+      return (
+        oldPass.length >= 6 &&
+        newPass.length >= 6 &&
+        confirmPass === newPass
+      );
+    }
+
+    oldPasswordInput.addEventListener('input', validatePasswords);
+    newPasswordInput.addEventListener('input', validatePasswords);
+    confirmPasswordInput.addEventListener('input', validatePasswords);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validatePasswords()) {
+        alert('Pastikan semua field terisi dengan benar dan password baru cocok.');
+        return;
+      }
+      alert('Kata sandi berhasil diperbarui!');
+      form.reset();
+      oldPasswordInput.classList.remove('input-valid');
+      newPasswordInput.classList.remove('input-valid');
+      confirmPasswordInput.classList.remove('input-valid');
+    });
+  </script>
+
+  <footer class="site-footer" role="contentinfo" aria-label="Footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="images/NADANE.png" alt="logo Nadane">
+        </div>
+        <small>
+          Nadane hadir untuk melestarikan keindahan pakaian adat Nusantara.
+          Dengan katalog online dan media edukasi, kami mengajak Anda mengenal dan mencintai warisan budaya Indonesia.
+        </small>
+      </div>
+
+      <div class="footer-col">
+        <h6>Navigasi Cepat</h6>
+        <a href="homepage.html">Beranda</a>
+        <a href="search">Pencarian</a>
+        <a href="Katalog.html">Katalog produk</a>
+        <a href="Login.html">Bergabung</a>
+        <a href="tentangkami.html">Tentang kami</a>
+        <a href="seller">Jadi Penjual</a>
+        <a href="Bantuan.html">Bantuan</a>
+      </div>
+
+       <div class="footer-col">
+        <h6>Ikuti Kami</h6>
+        <a href="https://wa.me/081234839603"><img src="images/wa.svg" alt="WhatsApp"> WhatsApp</a>
+        <a href="http://t.me/Najwarorowidari24RPLC"><img src="images/telegram.svg" alt="Telegram"> Telegram</a>
+        <a href="https://www.instagram.com/nmiyung"><img src="images/instagram.svg" alt="Instagram"> Instagram</a>
+        <a href="https://www.facebook.com/najwarorowidari"><img src="images/facebook.svg" alt="Facebook"> Facebook</a>
+      </div>
+
+      <div class="footer-col">
+        <h6>Kontak</h6>
+        <a href="https://wa.me/081234839603"><img src="images/telepon.svg" alt="telepon"> +6281234623303</a>
+        <a href="mailto:email@nrorowidari.com"><img src="images/email.svg" alt="email"> nadane@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Nadane. All rights reserved. &nbsp; | &nbsp;
+      <a href="#">Syarat & Ketentuan</a> &nbsp; | &nbsp;
+      <a href="#">Kebijakan Privasi</a>
+    </div>
+  </footer>
+</body>
+</html>

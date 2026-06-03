@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Butik Nusantara Heritage - Beranda Toko</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #FFFFFF;
+        color: #111827;
+      }
+
+     header {
+      background: #ffffff;
+      width: 100%;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      box-sizing: border-box;
+    }
+
+    /* 1. UKURAN LOGO */
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 180px; 
+      height: auto;
+    }
+
+    /* 2. MENU NAVIGASI */
+    .nav-menu {
+      margin-left: auto; 
+      margin-right: 40px; 
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu ul li a {
+      color: #424e60;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: color 0.3s ease, font-weight 0.2s ease;
+    }
+
+    /* INDIKATOR HALAMAN AKTIF */
+    .nav-menu ul li a.active {
+      font-weight: 700; 
+      color: #2c3e50;    
+    }
+
+    /* 3. CONTAINER SEARCH BAR */
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 350px; 
+      height: 46px;
+      background-color: #f7f9fa; 
+      border: 1.5px solid #a0aab5; 
+      border-radius: 23px; 
+      padding: 0 6px 0 20px; 
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efek interaktif saat fokus */
+    .search-wrapper:focus-within {
+      border-color: #dbb13b; 
+      box-shadow: 0 0 8px rgba(219, 177, 59, 0.2);
+      background-color: #ffffff;
+    }
+
+    .search-wrapper .search-input {
+      width: 100%;
+      border: none;
+      outline: none; 
+      font-size: 15px;
+      color: #2c3e50;
+      background: transparent;
+      cursor: text;
+    }
+
+    /* TOMBOL SEARCH BULAT DI DALAM CONTAINER */
+    .search-wrapper .search-button {
+      border: none;
+      background-color: #dbb13b; 
+      width: 34px; 
+      height: 34px;
+      border-radius: 50%; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-wrapper .search-button:hover {
+      background-color: #c59d2f;
+    }
+
+    .search-wrapper .search-button img {
+      width: 16px;
+      height: 16px;
+      filter: brightness(0) invert(1); 
+    }
+
+    /* 4. AREA IKON KANAN */
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+      margin-left: auto; 
+    }
+
+    .nav-icons .icon-link {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-icons img {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .nav-icons .menu-icon {
+      display: none; 
+    }
+
+    /* --- RESPONSIVE LAYAR TABLET & HP (DI-UPDATE) --- */
+    @media (max-width: 1024px) {
+      .search-wrapper {
+        width: 250px; 
+      }
+    }
+
+    @media (max-width: 992px) {
+      header {
+        padding: 10px 15px; /* Kurangi padding agar hemat tempat */
+        gap: 8px;           /* Beri jarak antar komponen */
+      }
+
+      .logo img {
+        width: 110px;       /* Perkecil logo di mobile */
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        margin: 0;
+        display: none;
+      }
+
+      .nav-menu.active {
+        display: block; 
+      }
+
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+
+      /* Modifikasi Search Bar Agar Elastis & Muat di HP */
+      .search-wrapper {
+        width: auto;        /* Matikan fixed width */
+        flex-grow: 1;       /* Memaksa search bar mengisi ruang tengah */
+        height: 38px;       /* Sedikit diperkecil tingginya */
+        margin: 0 8px;      /* Jarak aman kanan-kiri */
+        padding: 0 4px 0 12px;
+      }
+
+      .search-wrapper .search-input {
+        font-size: 13px;    /* Perkecil ukuran text placeholder */
+      }
+
+      .search-wrapper .search-button {
+        width: 30px;
+        height: 30px;
+      }
+
+      .search-wrapper .search-button img {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* Modifikasi Area Ikon */
+      .nav-icons {
+        gap: 12px;      
+        margin-left: 0;     
+      }
+
+      .nav-icons img {
+        width: 22px;     
+        height: 22px;
+      }
+
+      .nav-icons .menu-icon {
+        display: block;
+        order: 1;          
+      }
+    }
+
+      /* ========================================
+          BANNER TOKO (Dengan Gambar & Overlay Redup)
+      ======================================== */
+      .store-hero-banner {
+        width: 100%;
+        height: 240px; 
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), 
+                    url('images/bannertoko.jpg') no-repeat center center;
+        background-size: cover; 
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* ========================================
+          STORE INFO CARD
+      ======================================== */
+      .store-profile-container {
+        max-width: 1200px;
+        margin: -60px auto 0 auto;
+        padding: 0 40px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .store-info-card {
+        background: #FFFFFF;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e5e7eb;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .store-identity {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        border-right: 1px solid #e5e7eb;
+        padding-right: 20px;
+      }
+
+      .store-avatar img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f3f4f6;
+      }
+
+      .store-name-wrapper h1 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 4px;
+      }
+
+      .store-status {
+        font-size: 12px;
+        color: #10B981;
+        font-weight: 500;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .store-status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background-color: #10B981;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .store-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-follow {
+        background: linear-gradient(to right, #9A3B3B, #7E3030);
+        color: #FFFFFF;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .btn-chat-store {
+        background: #FFFFFF;
+        color: #7E3030;
+        border: 1px solid #7E3030;
+        padding: 8px 20px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .store-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .stat-label {
+        font-size: 13px;
+        color: #6b7280;
+      }
+
+      .stat-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #111827;
+      }
+
+      .stat-value.highlight {
+        color: #9A3B3B;
+      }
+
+      /* ========================================
+          STORE NAVIGATION TABS
+      ======================================== */
+      .store-tabs {
+        max-width: 1200px;
+        margin: 40px auto 0 auto;
+        padding: 0 40px;
+        display: flex;
+        gap: 30px;
+        border-bottom: 2px solid #f3f4f6;
+      }
+
+      .tab-item {
+        padding-bottom: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #6b7280;
+        cursor: pointer;
+        position: relative;
+        transition: color 0.2s;
+      }
+
+      .tab-item.active, .tab-item:hover {
+        color: #9A3B3B;
+      }
+
+      .tab-item.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #9A3B3B;
+      }
+
+      /* ========================================
+          TAB CONTENT SYSTEM WITH ANIMATION
+      ======================================== */
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.4s ease forwards;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ========================================
+          CATALOG / PRODUCTS GRID
+      ======================================== */
+      .store-catalog-section {
+        max-width: 1200px;
+        margin: 30px auto 60px auto;
+        padding: 0 40px;
+      }
+
+      .catalog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .catalog-header h2 {
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 25px;
+      }
+
+      .product-card {
+        background: #FFFFFF;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .product-card-image {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+        background-color: #f3f4f6;
+        margin-bottom: 12px;
+      }
+
+      .product-card-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #111827;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .product-card-visitors {
+        font-size: 11px;
+        color: #9ca3af;
+        margin-bottom: 6px;
+      }
+
+      .product-card-rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        color: #4b5563;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .product-card-rating span {
+        color: #ffa500;
+      }
+
+      .product-card-price {
+        font-size: 15px;
+        font-weight: 600;
+        color: #D97706;
+      }
+
+      /* ========================================
+          REVIEW & RATINGS SYSTEM (TAB ULASAN)
+      ======================================== */
+      .reviews-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      /* Box Rating Angka Besar (Kiri) */
+      .rating-overview-box {
+        background: #FFFFFF;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rating-big-number {
+        font-size: 64px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1;
+        margin-bottom: 10px;
+      }
+
+      .rating-stars {
+        color: #ffa500;
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+
+      .rating-count-text {
+        font-size: 13px;
+        color: #6b7280;
+      }
+
+      /* Progress Bar Bintang (Tengah/Kanan Atas) */
+      .rating-bars-container {
+        background: #F9FAFB;
+        border-radius: 12px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .rating-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 13px;
+        color: #4b5563;
+      }
+
+      .rating-bar-label {
+        width: 60px;
+        text-align: left;
+      }
+
+      .progress-bar-bg {
+        flex: 1;
+        height: 8px;
+        background-color: #e5e7eb;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background-color: #D97706; /* Warna Gold gelap elegan */
+        border-radius: 999px;
+      }
+
+      .rating-percent-label {
+        width: 35px;
+        text-align: right;
+        color: #9ca3af;
+      }
+
+      /* Form Input Review (Bawah/Kanan) */
+      .input-review-container {
+        grid-column: span 2; /* Memanjang di bawah kedua box */
+        background: #F9FAFB;
+        border-radius: 12px;
+        padding: 30px;
+        margin-top: 10px;
+      }
+
+      .input-review-container h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .form-group-review {
+        margin-bottom: 15px;
+      }
+
+      .form-group-review label {
+        display: block;
+        font-size: 13px;
+        color: #4b5563;
+        margin-bottom: 8px;
+      }
+
+      .stars-input-picker {
+        display: flex;
+        gap: 5px;
+        font-size: 22px;
+        color: #d1d5db;
+        cursor: pointer;
+        margin-bottom: 15px;
+      }
+
+      .stars-input-picker span:hover,
+      .stars-input-picker span.selected {
+        color: #ffa500;
+      }
+
+      .review-textarea {
+        width: 100%;
+        height: 120px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: none;
+      }
+
+      .review-textarea:focus {
+        outline: none;
+        border-color: #9A3B3B;
+      }
+
+      .btn-submit-review {
+        background-color: #7E3030;
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-submit-review:hover {
+        background-color: #612323;
+      }
+
+      /* Responsive ulasan */
+      @media (max-width: 768px) {
+        .reviews-wrapper { grid-template-columns: 1fr; }
+        .input-review-container { grid-column: span 1; }
+      }
+
+      /* Responsive Layout */
+      @media (max-width: 1024px) {
+        .store-info-card { grid-template-columns: 1fr; gap: 20px; }
+        .store-identity { border-right: none; padding-right: 0; }
+        .products-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      @media (max-width: 640px) {
+        .store-stats-grid { grid-template-columns: 1fr; gap: 10px; }
+        .products-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .store-hero-banner { height: 160px; }
+        .store-profile-container { padding: 0 20px; margin-top: -40px; }
+        .store-catalog-section { padding: 0 20px; }
+        .store-tabs { padding: 0 20px; }
+      }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+
+   <header>
+    <div class="logo">
+      <a href="homepage.html">
+        <img src="images/NADANE.png" alt="Logo NADANE" />
+      </a>
+    </div>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="homepage.html" class="active">Beranda</a></li>
+        <li><a href="Katalog.html">Katalog</a></li>
+        <li><a href="tentangkami.html">Tentang Kami</a></li>
+        <li><a href="Bantuan.html">Bantuan</a></li>
+      </ul>
+    </nav>
+
+    <form class="search-wrapper" role="search" aria-label="Pencarian produk">
+      <input type="search" class="search-input" placeholder="Cari produk..." aria-label="Cari produk" name="search" autocomplete="off" />
+      <button type="submit" class="search-button" aria-label="Cari">
+        <img src="images/search.svg" alt="Icon pencarian" />
+      </button>
+    </form>
+
+    <div class="nav-icons">
+      <a href="keranjang.html" class="icon-link">
+        <img src="images/keranjang.svg" alt="Keranjang" />
+      </a>
+      <a href="profile.html" class="icon-link">
+        <img src="images/profile.svg" alt="Profil" />
+      </a>
+      <img src="images/hamburger.svg" alt="Menu" class="menu-icon" />
+    </div>
+  </header>
+
+  <script>
+    // 1. Deteksi Halaman Aktif Otomatis Berdasarkan URL
+    const currentUrl = window.location.href;
+    const navLinks = document.querySelectorAll('.nav-menu ul li a');
+
+    navLinks.forEach(link => {
+      if (currentUrl.includes(link.getAttribute('href'))) {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+
+    // 2. Tombol Hamburger Menu (Mobile)
+    const menuIcon = document.querySelector('.menu-icon');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (menuIcon && navMenu) {
+      menuIcon.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+    }
+
+    // 3. Fitur Mengetik & Menekan Enter/Tombol Cari
+    const searchForm = document.querySelector('.search-wrapper');
+    if (searchForm) {
+      const searchInput = searchForm.querySelector('.search-input');
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault(); 
+        const query = searchInput.value.trim();
+        
+        if (query) {
+          alert(`Mencari produk: "${query}"`);
+          // Jalur arah halaman katalog sesungguhnya:
+          // window.location.href = `Katalog.html?search=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+  </script>
+  
+    <main>
+      <section class="store-hero-banner"></section>
+
+      <section class="store-profile-container">
+        <div class="store-info-card">
+          <div class="store-identity">
+            <div class="store-avatar">
+              <img src="images/logodetailproduk.svg" alt="Butik Nusantara Heritage" />
+            </div>
+            <div class="store-name-wrapper">
+              <h1>Butik Nusantara Heritage</h1>
+              <div class="store-status">Online</div>
+              <div class="store-actions">
+                <button class="btn-follow">Ikuti</button>
+                <button class="btn-chat-store">Chat</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-stats-grid">
+            <div class="stat-item">
+              <span class="stat-label">Produk:</span>
+              <span class="stat-value highlight">84 Produk</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Pengikut:</span>
+              <span class="stat-value">25.3rb</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Rating:</span>
+              <span class="stat-value">4.8 (127 Ulasan)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Persentasi Chat Dibalas:</span>
+              <span class="stat-value">99% (Hitungan Menit)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Bergabung:</span>
+              <span class="stat-value">6 Year Ago</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Lokasi Toko:</span>
+              <span class="stat-value">Jakarta Utara</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="store-tabs">
+        <div class="tab-item active" data-target="beranda">Beranda Toko</div>
+        <div class="tab-item" data-target="produk">Semua Produk</div>
+        <div class="tab-item" data-target="koleksi">Koleksi Kebaya</div>
+        <div class="tab-item" data-target="ulasan">Ulasan Toko</div>
+      </nav>
+
+      <div id="tab-container">
+        
+        <section id="beranda" class="tab-content active">
+          <div class="store-catalog-section">
+            <div class="catalog-header"><h2>Produk Unggulan</h2></div>
+            <div class="products-grid">
+              <a href="#" class="product-card">
+                <img src="images/krem2.jpg" alt="Kebaya Modern Premium" class="product-card-image" />
+                <div class="product-card-title">Kebaya Modern Premium</div>
+                <div class="product-card-visitors">•3k+ terjual</div>
+                <div class="product-card-rating"><span>★</span> 4.8</div>
+                <div class="product-card-price">Rp 350.000</div>
+              </a>
+              <a href="#" class="product-card">
+                <img src="images/tosca.jpg" alt="Pakaian Kebaya Merah" class="product-card-image" />
+                <div class="product-card-title">Pakaian Kebaya Merah</div>
+                <div class="product-card-visitors">•14rb+ pengunjung</div>
+                <div class="product-card-rating"><span>★</span> 4.3</div>
+                <div class="product-card-price">Rp 269.000</div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="produk" class="tab-content">
+          <div class="store-catalog-section">
+            <div class="catalog-header"><h2>Katalog Lengkap Toko</h2></div>
+            <div class="products-grid">
+              <a href="#" class="product-card">
+                <img src="images/krem2.jpg" alt="Pakaian Adat Kebaya Abu" class="product-card-image" />
+                <div class="product-card-title">Pakaian Adat Kebaya Abu</div>
+                <div class="product-card-visitors">•11rb+ pengunjung</div>
+                <div class="product-card-rating"><span>★</span> 4.5</div>
+                <div class="product-card-price">Rp 322.000</div>
+              </a>
+              <a href="#" class="product-card">
+                <img src="images/sage.jpg" alt="Pakaian Kebaya Maroon Gold" class="product-card-image" />
+                <div class="product-card-title">Pakaian Kebaya Maroon Gold</div>
+                <div class="product-card-visitors">•13rb+ pengunjung</div>
+                <div class="product-card-rating"><span>★</span> 4.2</div>
+                <div class="product-card-price">Rp 235.000</div>
+              </a>
+              <a href="#" class="product-card">
+                <img src="images/tosca.jpg" alt="Kebaya Hijau Emerald" class="product-card-image" />
+                <div class="product-card-title">Kebaya Hijau Emerald</div>
+                <div class="product-card-visitors">•19rb+ pengunjung</div>
+                <div class="product-card-rating"><span>★</span> 4.0</div>
+                <div class="product-card-price">Rp 315.000</div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="koleksi" class="tab-content">
+          <div class="store-catalog-section">
+            <div class="catalog-header"><h2>Koleksi Kain & Kebaya</h2></div>
+            <p style="text-align: center; color: #6b7280; padding: 60px 0;">Koleksi khusus sedang dipilah oleh admin Butik.</p>
+          </div>
+        </section>
+
+    <section id="ulasan" class="tab-content">
+          <div class="store-catalog-section">
+            <div class="catalog-header">
+              <h2>Ulasan Pembeli</h2>
+            </div>
+            
+            <div class="comments-only-wrapper" style="margin-top: 10px;">
+              
+              <div class="comment-card" style="display: flex; gap: 15px; padding: 20px 0; border-bottom: 1px solid #f3f4f6;">
+                <div class="comment-avatar" style="width: 44px; height: 44px; background-color: #E5E7EB; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; color: #4B5563; flex-shrink: 0;">
+                  S
+                </div>
+                <div class="comment-main" style="flex: 1;">
+                  <div class="comment-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span class="user-name" style="font-size: 14px; font-weight: 600; color: #111827;">Siti Rahma</span>
+                    <span class="comment-date" style="font-size: 12px; color: #9CA3AF;">2 hari yang lalu</span>
+                  </div>
+                  <div class="comment-stars" style="color: #ffa500; font-size: 12px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="comment-text" style="font-size: 14px; color: #4B5563; line-height: 1.6;">
+                    Bahan kebayanya adem banget dan jahitannya super rapi! Pas banget dipakai buat acara wisudaan kemarin. Rekomendasi banget butik ini!
+                  </p>
+                </div>
+              </div>
+
+              <div class="comment-card" style="display: flex; gap: 15px; padding: 20px 0; border-bottom: 1px solid #f3f4f6;">
+                <div class="comment-avatar" style="width: 44px; height: 44px; background-color: #FEE2E2; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; color: #9A3B3B; flex-shrink: 0;">
+                  B
+                </div>
+                <div class="comment-main" style="flex: 1;">
+                  <div class="comment-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span class="user-name" style="font-size: 14px; font-weight: 600; color: #111827;">Budi Santoso</span>
+                    <span class="comment-date" style="font-size: 12px; color: #9CA3AF;">1 minggu yang lalu</span>
+                  </div>
+                  <div class="comment-stars" style="color: #ffa500; font-size: 12px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                  <p class="comment-text" style="font-size: 14px; color: #4B5563; line-height: 1.6;">
+                    Respon penjual cepat dan ramah, pengiriman ke luar kota juga aman dibungkus tebal. Bajunya pas di badan istri saya.
+                  </p>
+                </div>
+              </div>
+
+              <div class="comment-card" style="display: flex; gap: 15px; padding: 20px 0; border-bottom: 1px solid #f3f4f6;">
+                <div class="comment-avatar" style="width: 44px; height: 44px; background-color: #E0F2FE; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; color: #0369A1; flex-shrink: 0;">
+                  A
+                </div>
+                <div class="comment-main" style="flex: 1;">
+                  <div class="comment-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span class="user-name" style="font-size: 14px; font-weight: 600; color: #111827;">Amalia Putri</span>
+                    <span class="comment-date" style="font-size: 12px; color: #9CA3AF;">2 minggu yang lalu</span>
+                  </div>
+                  <div class="comment-stars" style="color: #ffa500; font-size: 12px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="comment-text" style="font-size: 14px; color: #4B5563; line-height: 1.6;">
+                    Gak nyesel beli di sini, kualitas payetnya mewah banget dan rapi. Kain furing dalamnya juga lembut gak bikin gatal di kulit. Next bakal order warna lain!
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+              <div class="input-review-container">
+                <h3>Masukkan Review</h3>
+                <div class="form-group-review">
+                  <label>Rating Anda</label>
+                  <div class="stars-input-picker" id="starPicker">
+                    <span data-value="1">☆</span>
+                    <span data-value="2">☆</span>
+                    <span data-value="3">☆</span>
+                    <span data-value="4">☆</span>
+                    <span data-value="5">☆</span>
+                  </div>
+                </div>
+                <div class="form-group-review">
+                  <label>Review Anda</label>
+                  <textarea class="review-textarea" placeholder="Bagikan pengalaman Anda dengan produk ini..."></textarea>
+                </div>
+                <button type="button" class="btn-submit-review">Kirim</button>
+              </div>
+
+            </div>
+          </div>
+        </section>
+            </div>
+          </div>
+        </section>
+        </div>
+    </main> <script>
+      const tabs = document.querySelectorAll('.tab-item');
+      const contents = document.querySelectorAll('.tab-content');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-target');
+
+          // 1. Hapus class active dari semua tab navigation
+          tabs.forEach(t => t.classList.remove('active'));
+          // 2. Tambah class active ke tab yang baru diklik
+          tab.classList.add('active');
+
+          // 3. Sembunyikan semua section content tab
+          contents.forEach(content => {
+            content.classList.remove('active');
+          });
+
+          // 4. Tampilkan section target yang sesuai ID data-target
+          document.getElementById(target).classList.add('active');
+        });
+      });
+
+      // Fitur Interaktif Memilih Bintang Review
+      const starSpans = document.querySelectorAll('#starPicker span');
+      starSpans.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          // Reset semua bintang jadi kosong dulu
+          starSpans.forEach(s => {
+            s.textContent = '☆';
+            s.classList.remove('selected');
+          });
+          
+          // Isi bintang yang diklik dan bintang-bintang sebelumnya
+          for (let i = 0; i <= index; i++) {
+            starSpans[i].textContent = '★';
+            starSpans[i].classList.add('selected');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

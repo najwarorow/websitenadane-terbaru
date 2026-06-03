@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Kebaya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins";
+  background-color: #fff;
+}
+
+ header {
+      background: #ffffff;
+      width: 100%;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      box-sizing: border-box;
+    }
+
+    /* 1. UKURAN LOGO */
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 180px; 
+      height: auto;
+    }
+
+    /* 2. MENU NAVIGASI */
+    .nav-menu {
+      margin-left: auto; 
+      margin-right: 40px; 
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu ul li a {
+      color: #424e60;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: color 0.3s ease, font-weight 0.2s ease;
+    }
+
+    /* INDIKATOR HALAMAN AKTIF */
+    .nav-menu ul li a.active {
+      font-weight: 700; 
+      color: #2c3e50;    
+    }
+
+    /* 3. CONTAINER SEARCH BAR */
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 350px; 
+      height: 46px;
+      background-color: #f7f9fa; 
+      border: 1.5px solid #a0aab5; 
+      border-radius: 23px; 
+      padding: 0 6px 0 20px; 
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efek interaktif saat fokus */
+    .search-wrapper:focus-within {
+      border-color: #dbb13b; 
+      box-shadow: 0 0 8px rgba(219, 177, 59, 0.2);
+      background-color: #ffffff;
+    }
+
+    .search-wrapper .search-input {
+      width: 100%;
+      border: none;
+      outline: none; 
+      font-size: 15px;
+      color: #2c3e50;
+      background: transparent;
+      cursor: text;
+    }
+
+    /* TOMBOL SEARCH BULAT DI DALAM CONTAINER */
+    .search-wrapper .search-button {
+      border: none;
+      background-color: #dbb13b; 
+      width: 34px; 
+      height: 34px;
+      border-radius: 50%; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-wrapper .search-button:hover {
+      background-color: #c59d2f;
+    }
+
+    .search-wrapper .search-button img {
+      width: 16px;
+      height: 16px;
+      filter: brightness(0) invert(1); 
+    }
+
+    /* 4. AREA IKON KANAN */
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+      margin-left: auto; 
+    }
+
+    .nav-icons .icon-link {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-icons img {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .nav-icons .menu-icon {
+      display: none; 
+    }
+
+    /* --- RESPONSIVE LAYAR TABLET & HP (DI-UPDATE) --- */
+    @media (max-width: 1024px) {
+      .search-wrapper {
+        width: 250px; 
+      }
+    }
+
+    @media (max-width: 992px) {
+      header {
+        padding: 10px 15px; /* Kurangi padding agar hemat tempat */
+        gap: 8px;           /* Beri jarak antar komponen */
+      }
+
+      .logo img {
+        width: 110px;       /* Perkecil logo di mobile */
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        margin: 0;
+        display: none;
+      }
+
+      .nav-menu.active {
+        display: block; 
+      }
+
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+
+      /* Modifikasi Search Bar Agar Elastis & Muat di HP */
+      .search-wrapper {
+        width: auto;        /* Matikan fixed width */
+        flex-grow: 1;       /* Memaksa search bar mengisi ruang tengah */
+        height: 38px;       /* Sedikit diperkecil tingginya */
+        margin: 0 8px;      /* Jarak aman kanan-kiri */
+        padding: 0 4px 0 12px;
+      }
+
+      .search-wrapper .search-input {
+        font-size: 13px;    /* Perkecil ukuran text placeholder */
+      }
+
+      .search-wrapper .search-button {
+        width: 30px;
+        height: 30px;
+      }
+
+      .search-wrapper .search-button img {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* Modifikasi Area Ikon */
+      .nav-icons {
+        gap: 12px;      
+        margin-left: 0;     
+      }
+
+      .nav-icons img {
+        width: 22px;     
+        height: 22px;
+      }
+
+      .nav-icons .menu-icon {
+        display: block;
+        order: 1;          
+      }
+    }
+    /*ampe sini */
+
+  .article-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 32px;
+  }
+
+  .top-section {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .top-image img {
+    width: 420px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .bottom-images {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .bottom-images img {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .intro-text {
+    flex: 1;
+  }
+
+  .intro-text h1 {
+    color: #7A2E2E;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .intro-text p {
+    margin-bottom: 1rem;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  /* Bagian teks lebih panjang dengan area terbatas dan tombol overlay */
+  .more-text-container {
+    position: relative;
+  }
+
+  .more-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    max-height: 180px; /* tinggi awal teks tertutup */
+    overflow: hidden;
+    border-radius: 8px;
+    position: relative;
+    padding-right: 12px;
+    text-align: justify;
+    transition: max-height 0.5s ease;
+  }
+
+  .more-text.expanded {
+    max-height: 2200px; /* cukup besar agar teks semua terlihat */
+  }
+
+  /* Efek fade shadow di bawah saat teks terkunci */
+ .more-text::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px; /* Saya buat lebih tinggi agar gradien lebih naik */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+  border-radius: 0 0 8px 8px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+  .more-text.expanded::after {
+    opacity: 0;
+  }
+
+  /* Tombol baca selengkapnya: overlay dan tengah bawah */
+  #toggleButton {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(122, 46, 46, 0.9);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 22px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(122, 46, 46, 0.6);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+    transition: background 0.3s ease;
+  }
+
+  #toggleButton:hover {
+    background: #7A2E2E;
+  }
+
+  /* Icon panah bawah pada tombol */
+  #toggleButton svg {
+    width: 12px;
+    height: 12px;
+    fill: #fff;
+    transition: transform 0.3s ease;
+  }
+
+  #toggleButton.expanded svg {
+    transform: rotate(180deg);
+  }
+
+/* FOOTER */
+footer.site-footer {
+  margin-top: 80px;
+  padding: 40px 100px 20px;
+  background: #832A2A;
+  border-top: 1px solid rgba(16, 24, 40, 0.05);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Logo dan deskripsi */
+.footer-logo img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.footer-col small {
+  display: block;
+  font-size: 11px;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Judul kolom */
+.footer-col h6 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Link umum */
+.footer-col a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #FAF7F7;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: #FF9F03;
+  text-decoration: none;
+}
+
+/* Ikon */
+.footer-col a i {
+  font-size: 16px;
+}
+
+/* Bagian bawah footer */
+.footer-bottom {
+  margin-top: 32px;
+  border-top: 1px solid rgba(16, 24, 40, 0.1);
+  padding-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #FAF7F7;
+}
+
+.footer-bottom a {
+  color: #76C3FF;
+}
+
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .article-section {
+        padding: 30px 40px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      main.article-section {
+        flex-direction: column;
+        padding: 20px 24px;
+      }
+      .image-column,
+      .text-column {
+        max-width: 100%;
+      }
+      .small-images {
+        flex-direction: row;
+        flex-wrap: nowrap;
+      }
+      .small-image {
+        width: 48%;
+        height: auto;
+      }
+      .main-image {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-menu ul {
+        gap: 15px;
+      }
+      .nav-icons img {
+        width: 24px;
+        height: 18px;
+      }
+      .nav-button {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+      }
+    }
+  footer.site-footer {
+    padding: 30px 40px;
+  }
+</style>
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <body>
+ <header>
+    <div class="logo">
+      <a href="homepage.html">
+        <img src="images/NADANE.png" alt="Logo NADANE" />
+      </a>
+    </div>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="homepage.html" class="active">Beranda</a></li>
+        <li><a href="Katalog.html">Katalog</a></li>
+        <li><a href="tentangkami.html">Tentang Kami</a></li>
+        <li><a href="Bantuan.html">Bantuan</a></li>
+      </ul>
+    </nav>
+
+    <form class="search-wrapper" role="search" aria-label="Pencarian produk">
+      <input type="search" class="search-input" placeholder="Cari produk..." aria-label="Cari produk" name="search" autocomplete="off" />
+      <button type="submit" class="search-button" aria-label="Cari">
+        <img src="images/search.svg" alt="Icon pencarian" />
+      </button>
+    </form>
+
+    <div class="nav-icons">
+      <a href="keranjang.html" class="icon-link">
+        <img src="images/keranjang.svg" alt="Keranjang" />
+      </a>
+      <a href="profile.html" class="icon-link">
+        <img src="images/profile.svg" alt="Profil" />
+      </a>
+      <img src="images/hamburger.svg" alt="Menu" class="menu-icon" />
+    </div>
+  </header>
+
+  <script>
+    // 1. Deteksi Halaman Aktif Otomatis Berdasarkan URL
+    const currentUrl = window.location.href;
+    const navLinks = document.querySelectorAll('.nav-menu ul li a');
+
+    navLinks.forEach(link => {
+      if (currentUrl.includes(link.getAttribute('href'))) {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+
+    // 2. Tombol Hamburger Menu (Mobile)
+    const menuIcon = document.querySelector('.menu-icon');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (menuIcon && navMenu) {
+      menuIcon.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+    }
+
+    // 3. Fitur Mengetik & Menekan Enter/Tombol Cari
+    const searchForm = document.querySelector('.search-wrapper');
+    if (searchForm) {
+      const searchInput = searchForm.querySelector('.search-input');
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault(); 
+        const query = searchInput.value.trim();
+        
+        if (query) {
+          alert(`Mencari produk: "${query}"`);
+          // Jalur arah halaman katalog sesungguhnya:
+          // window.location.href = `Katalog.html?search=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+  </script>
+  
+<!--kontennya-->
+ <main class="article-container">
+  <div class="top-section">
+    <div class="top-image">
+      <img src="images/gambardikatalog.svg" alt="Kebaya Atas" />
+    </div>
+
+    <div class="intro-text">
+      <h1>Sejarah Singkat Pakaian Adat Kebaya</h1>
+      <p>
+        Kebaya adalah pakaian tradisional wanita yang biasanya terdiri dari atasan berbahan tipis dengan potongan panjang dan dipadukan dengan kain batik atau songket sebagai bawahan.
+        Modelnya memang terlihat sederhana, tapi detail seperti bordir dan payet yang ada di kebaya membuatnya terlihat sangat elegan.
+      </p>
+      <p>
+        Kebaya sering kita jumpai di acara pernikahan dan juga upacara adat lain.
+      </p>
+      <p>
+        Keberadaan kebaya di Indonesia bukan hanya sebagai salah satu pakaian adat. Bentuknya yang sederhana bisa dikatakan sebagai wujud kesederhanaan dari masyarakat. Kebaya juga menjadi simbol kepatuhan, kehalusan, dan tindak tanduk wanita yang lembut dan anggun.
+      </p>
+      <p>
+        Berikut ini penjelasan informasi mengenai sejarah kebaya dan jenis-jenisnya.
+      </p>
+    </div>
+  </div>
+
+  <div class="bottom-images">
+    <img src="images/gambarnonijab.svg" alt="Kebaya Bawah Kiri" />
+    <img src="images/gambarhijab.svg" alt="Kebaya Bawah Kanan" />
+  </div>
+
+
+    <div class="more-text-container" style="margin-bottom: 32px;">
+    <div id="moreText" class="more-text">
+      <p>
+        Sejarah Kebaya<br />
+        Dikutip dari buku berjudul 'Chic In Kebaya' karya Ria Pentasari, kebaya memiliki asal-usul yang menarik.
+        Dalam catatan sejarah, kata 'kebaya' berasal dari bahasa Arab, Tiongkok, dan Portugis yang menjadikan tiga bangsa tersebut terkait erat dengan asal muasal kebaya.
+        Dalam sebuah catatan, tercatat bahwa kebaya berasal dari bahasa Arab 'habaya' yang artinya pakaian labuh yang memiliki belahan di depan.
+      </p>
+      <p>
+        Berkaitan dengan ini, Denys Lombard yang merupakan sejarawan yang menekuni budaya Jawa, menyebutkan dalam bukunya bahwa kata kebaya berasal dari bahasa Arab 'kaba' yang berarti pakaian.
+        Di masa kini, istilah Abaya juga masih dipergunakan dalam bahasa Arab untuk menunjuk tunik panjang khas Arab.
+      </p>
+      <p>
+        Pendapat lain mengatakan kebaya berkaitan dengan pakaian panjang wanita yang dikenakan pada masa kekaisaran Ming di Tiongkok.
+        Pengaruh dalam gaya pakaian ini menyebar ke Asia Selatan dan Tenggara sekitar abad ke-13 sampai 16 Masehi melalui penyebaran penduduk dataran Tiongkok.
+        Pengaruh ini kemudian menyebar ke Malaka, Jawa, Bali, Sumatra, dan Sulawesi.
+      </p>
+      <p>
+        Perkembangan kebaya erat pula kaitannya dengan penyebaran agama Islam di Indonesia sekitar abad ke-15.
+        Pergeseran budaya berpakaian terlihat pada perkembangan kerajaan-kerajaan Jawa kuno ke era Kesultanan atau kerajaan Islam di Pulau Jawa.
+        Sebelum abad ke-15, masyarakat Jawa kuno lebih lazim dengan kain panjang, tenun, ikat, maupun kemben.
+      </p>
+      <p>
+        Arca dan relief yang menjadi bagian dari bangunan kuno dan candi sebelum abad ke 15 juga menunjukkan hal yang demikian.
+        Sebagian besar kaum pria tidak mengenakan atasan dan hanya mengenakan kain dan celana serta aneka perhiasan dan atributnya.
+      </p>
+      <p>
+        Pada tahun 1600, kebaya dikenakan secara resmi oleh keluarga kerajaan.
+        Setelah penyebaran agama Islam, kebaya menjadi busana yang populer dan bahkan menjadi simbol status.
+        Dokumentasi lama Kerajaan Islam Cirebon, Surakarta, maupun Yogyakarta menunjukkan penggunaan busana ini bagi keluarga kerajaan.
+        Atasan kebaya biasanya dipadukan dengan kain batik sebagai rok atau bawahan.
+        Di era Kartini, kebaya juga dikenakan oleh perempuan Belanda dipadukan dengan kain batik.
+      </p>
+      <p>
+        Jenis-jenis Kebaya<br />
+        Kebaya yang berkembang dari awal hingga sekarang memiliki bermacam-macam jenis.
+        Jenis-jenis kebaya ini memiliki ciri khas dan model yang berbeda-beda.
+        Dikutip dari jurnal berjudul 'Kebaya Kontemporer sebagai Pengikat Antara Tradisi dan Gaya Hidup Masa Kini' karya Fita Fitria dan Novita Wahyuningsih dari Program Studi Seni Murni Fakultas Seni Rupa dan Desain, Universitas Sebelas Maret Surakarta.
+      </p>
+      <p>
+        1. Kebaya Tradisional<br />
+        Kebaya jenis tradisional merupakan cikal bakal kebaya pada umumnya. Terdapat dua jenis model kebaya tradisional antara lain kebaya kartini dan kebaya kutu baru.
+        Kedua kebaya inilah yang pada akhirnya berkembang menjadi kebaya-kebaya lain seperti kebaya encim dan kebaya modern.
+      </p>
+      <p>
+        2. Kebaya Encim<br />
+        Jenis selanjutnya ada kebaya encim. Kebaya jenis ini memiliki unsur adanya budaya Cina. Encim merupakan sebutan bagi wanita paruh baya dalam keturunan bangsa Cina.
+        Kebaya ini berbahan dasar kain yang cukup halus dengan sentuhan bordir, payet, dan pelipit yang menghiasi salah satu bagiannya.
+        Kebaya jenis ini banyak digunakan perempuan etnis Cina yang dahulu tinggal.
+      </p>
+      <p>
+        3. Kebaya Modern<br />
+        Terakhir ada kebaya modern, kebaya jenis ini merupakan kebaya dengan model sentuhan yang lebih modern.
+        Bentuk serta pola sudah tidak mutlak seperti kebaya asli.
+        Sudah terdapat perubahan pada beberapa bagian-bagiannya termasuk dalam hal hiasan, bahan, corak dan mode sudah mulai mengikuti tren yang ada.
+        Salah satu yang termasuk dalam kebaya ini adalah kebaya modifikasi.
+        Banyak perancang busana tradisional yang menggunakan kebaya rancangan mereka.
+      </p>
+      <p>
+        Artikel ini ditulis oleh Agustin Tri Wardani peserta Program Magang Bersertifikat Kampus Merdeka di detikcom.
+      </p>
+    </div>
+ <button id="toggleButton" aria-expanded="false" aria-controls="moreText">
+      Baca Selengkapnya
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 10l5 5 5-5H7z" />
+      </svg>
+    </button>
+  </div>
+
+</main>
+
+<script>
+  const toggleBtn = document.getElementById("toggleButton");
+  const moreText = document.getElementById("moreText");
+
+  toggleBtn.addEventListener("click", () => {
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+
+    if (!isExpanded) {
+      moreText.classList.add("expanded");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      toggleBtn.innerHTML = `Tutup
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 14l5-5 5 5H7z" />
+      </svg>`;
+    } else {
+      moreText.classList.remove("expanded");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.innerHTML = `Baca Selengkapnya
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 10l5 5 5-5H7z" />
+      </svg>`;
+    }
+  });
+</script>
+
+
+<!-- footer -->
+<footer class="site-footer" role="contentinfo" aria-label="Footer">
+  <div class="footer-grid">
+
+    <!-- Kolom 1: Logo & deskripsi -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="images/NADANE.png" alt="logo Nadane">
+      </div>
+      <small>
+        Nadane hadir untuk melestarikan keindahan pakaian adat Nusantara.
+        Dengan katalog online dan media edukasi, kami mengajak Anda mengenal dan mencintai warisan budaya Indonesia.
+      </small>
+    </div>
+
+    <!-- Kolom 2: Navigasi cepat -->
+    <div class="footer-col">
+      <h6>Navigasi Cepat</h6>
+      <a href="homepage.html">Beranda</a>
+      <a href="search">Pencarian</a>
+      <a href="Katalog.html">Katalog produk</a>
+      <a href="Login.html">Bergabung</a>
+      <a href="tentangkami.html">Tentang kami</a>
+      <a href="seller">Jadi Penjual</a>
+      <a href="Bantuan.html">Bantuan</a>
+    </div>
+
+     <!-- Kolom 3: Ikuti Kami -->
+    <div class="footer-col">
+      <h6>Ikuti Kami</h6>
+      <a href="https://wa.me/081234839603"><img src="images/wa.svg" alt="WhatsApp"> WhatsApp</a>
+      <a href="http://t.me/Najwarorowidari24RPLC"><img src="images/telegram.svg" alt="Telegram"> Telegram</a>
+      <a href="https://www.instagram.com/nmiyung"><img src="images/instagram.svg" alt="Instagram"> Instagram</a>
+      <a href="https://www.facebook.com/najwarorowidari"><img src="images/facebook.svg" alt="Facebook"> Facebook</a>
+    </div>
+
+    <!-- Kolom 4: Kontak -->
+    <div class="footer-col">
+      <h6>Kontak</h6>
+      <a href="https://wa.me/081234839603"><img src="images/telepon.svg" alt="telepon"> +6281234623303</a>
+      <a href="mailto:email@nrorowidari.com"><img src="images/email.svg" alt="email"> nadane@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    © 2025 Nadane. All rights reserved. &nbsp; | &nbsp;
+    <a href="#">Syarat & Ketentuan</a> &nbsp; | &nbsp;
+    <a href="#">Kebijakan Privasi</a>
+  </div>
+</footer>
+</body>
+</html>
+
+

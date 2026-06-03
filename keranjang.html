@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>keranjang</title>
+    <link rel="stylesheet" href="keranjang.html" />
+  </head>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+img {
+  cursor: pointer;
+}
+      body {
+        margin: 0;
+        font-family: "Poppins";
+        background-color: #faf7f7;
+      }
+
+    header {
+      background: #ffffff;
+      width: 100%;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      box-sizing: border-box;
+    }
+
+    /* 1. UKURAN LOGO */
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 180px; 
+      height: auto;
+    }
+
+    /* 2. MENU NAVIGASI */
+    .nav-menu {
+      margin-left: auto; 
+      margin-right: 40px; 
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu ul li a {
+      color: #424e60;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: color 0.3s ease, font-weight 0.2s ease;
+    }
+
+    /* INDIKATOR HALAMAN AKTIF */
+    .nav-menu ul li a.active {
+      font-weight: 700; 
+      color: #2c3e50;    
+    }
+
+    /* 3. CONTAINER SEARCH BAR */
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 350px; 
+      height: 46px;
+      background-color: #f7f9fa; 
+      border: 1.5px solid #a0aab5; 
+      border-radius: 23px; 
+      padding: 0 6px 0 20px; 
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efek interaktif saat fokus */
+    .search-wrapper:focus-within {
+      border-color: #dbb13b; 
+      box-shadow: 0 0 8px rgba(219, 177, 59, 0.2);
+      background-color: #ffffff;
+    }
+
+    .search-wrapper .search-input {
+      width: 100%;
+      border: none;
+      outline: none; 
+      font-size: 15px;
+      color: #2c3e50;
+      background: transparent;
+      cursor: text;
+    }
+
+    /* TOMBOL SEARCH BULAT DI DALAM CONTAINER */
+    .search-wrapper .search-button {
+      border: none;
+      background-color: #dbb13b; 
+      width: 34px; 
+      height: 34px;
+      border-radius: 50%; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-wrapper .search-button:hover {
+      background-color: #c59d2f;
+    }
+
+    .search-wrapper .search-button img {
+      width: 16px;
+      height: 16px;
+      filter: brightness(0) invert(1); 
+    }
+
+    /* 4. AREA IKON KANAN */
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+      margin-left: auto; 
+    }
+
+    .nav-icons .icon-link {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-icons img {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .nav-icons .menu-icon {
+      display: none; 
+    }
+
+    /* --- RESPONSIVE LAYAR TABLET & HP (DI-UPDATE) --- */
+    @media (max-width: 1024px) {
+      .search-wrapper {
+        width: 250px; 
+      }
+    }
+
+    @media (max-width: 992px) {
+      header {
+        padding: 10px 15px; /* Kurangi padding agar hemat tempat */
+        gap: 8px;           /* Beri jarak antar komponen */
+      }
+
+      .logo img {
+        width: 110px;       /* Perkecil logo di mobile */
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        margin: 0;
+        display: none;
+      }
+
+      .nav-menu.active {
+        display: block; 
+      }
+
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+
+      /* Modifikasi Search Bar Agar Elastis & Muat di HP */
+      .search-wrapper {
+        width: auto;        /* Matikan fixed width */
+        flex-grow: 1;       /* Memaksa search bar mengisi ruang tengah */
+        height: 38px;       /* Sedikit diperkecil tingginya */
+        margin: 0 8px;      /* Jarak aman kanan-kiri */
+        padding: 0 4px 0 12px;
+      }
+
+      .search-wrapper .search-input {
+        font-size: 13px;    /* Perkecil ukuran text placeholder */
+      }
+
+      .search-wrapper .search-button {
+        width: 30px;
+        height: 30px;
+      }
+
+      .search-wrapper .search-button img {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* Modifikasi Area Ikon */
+      .nav-icons {
+        gap: 12px;      
+        margin-left: 0;     
+      }
+
+      .nav-icons img {
+        width: 22px;     
+        height: 22px;
+      }
+
+      .nav-icons .menu-icon {
+        display: block;
+        order: 1;          
+      }
+    }
+/* ampe sini */
+
+.teks-kiri {
+    font-weight: bold;   
+    text-align: left;  
+    color: #9A3B3B; 
+    margin-top: 80px; 
+    font-size: 24px;   
+   margin-left: 25px;
+}
+
+.adat-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.adat-content {
+  flex: 1;
+}
+
+.adat-content h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #9A3B3B;
+  margin-top: 4;
+}
+
+.adat-content p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem; /* atau 16px */
+  font-weight: 400;
+  color: #000;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+
+.read-more {
+   font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  color: #DEAC3A;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.read-more:hover {
+  color: dimgrey;
+}
+
+.produk-kebaya {
+   background-color: #FAF7F7;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 kolom */
+  gap: 24px;
+}
+
+.produk-item img {
+  width: 217px;
+  height: 217px; /* gambar tidak terlalu tinggi */
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.produk-item h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 410;
+  font-size: 1rem;
+  margin: 0 0 6px;
+  color: #1C0D0D;
+}
+
+.produk-item p {
+  font-size: 0.85rem;
+  color: #944F4F;
+  margin-bottom: 6px;
+}
+
+.harga {
+  font-family: 'Roboto', sans-serif;
+  color: #FF5900;
+  font-size: 0.95rem;
+}
+
+.lihat-produk-wrapper {
+  background-color: #FAF7F7;
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.lihat-produk-btn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  padding: 10px 100px; /* lebih panjang */
+  border: 2px solid #9A3B3B;
+  background: linear-gradient(90deg, #9A3B3B, #7E3030); /* gradasi horizontal */
+  color: #fff;
+  border-radius: 16px; /* sudut tidak terlalu bulat */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover: jadi putih dengan border dan teks merah */
+.lihat-produk-btn:hover {
+   border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+/*responsif konten keranjangnya nyesuain (disini y) */
+/* Desktop/laptop - 4 kolom */
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 0 20px;
+}
+
+.produk-item img {
+  width: 100%; 
+  max-width: 217px;
+  height: 217px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tablet (601px - 1024px) - 2 kolom */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .produk-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 30px;
+  }
+
+  .produk-item img {
+    max-width: 100%; 
+    height: auto;
+  }
+}
+
+/* Mobile (<= 600px) - 1 kolom */
+@media (max-width: 600px) {
+  .produk-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 15px;
+  }
+
+  .produk-item {
+    max-width: 320px; 
+    margin: 0 auto;
+  }
+
+  .produk-item img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .lihat-produk-btn {
+    padding: 12px 60px; 
+    font-size: 1rem;
+  }
+}
+
+/* Footer
+footer.site-footer {
+  padding: 15px 100px;
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(16, 24, 40, 0.05);
+  background: #fff;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 18px;
+}
+
+.footer-logo img {
+  width: 150px;
+  height: auto;
+}
+
+.footer small {
+  display: block;
+  font-size: 11px;
+}
+
+.footer-col {
+  column-span: all;
+}
+.footer-col h6 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+.footer-col a {
+  align-items: center;
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+} */
+
+/* FOOTER */
+footer.site-footer {
+  margin-top: 80px;
+  padding: 40px 100px 20px;
+  background: #832A2A;
+  border-top: 1px solid rgba(16, 24, 40, 0.05);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Logo dan deskripsi */
+.footer-logo img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.footer-col small {
+  display: block;
+  font-size: 11px;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Judul kolom */
+.footer-col h6 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Link umum */
+.footer-col a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #FAF7F7;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: #FF9F03;
+  text-decoration: none;
+}
+
+/* Ikon */
+.footer-col a i {
+  font-size: 16px;
+}
+
+/* Bagian bawah footer */
+.footer-bottom {
+  margin-top: 32px;
+  border-top: 1px solid rgba(16, 24, 40, 0.1);
+  padding-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #FAF7F7;
+}
+
+.footer-bottom a {
+  color: #76C3FF;
+}
+
+/* Responsif */
+/* Default Desktop (>= 1025px) */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+/* Tablet (>= 601px dan <= 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile (<= 600px) */
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  footer.site-footer {
+    padding: 30px 40px;
+  }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <body>
+    <header>
+    <div class="logo">
+      <a href="homepage.html">
+        <img src="images/NADANE.png" alt="Logo NADANE" />
+      </a>
+    </div>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="homepage.html" class="active">Beranda</a></li>
+        <li><a href="Katalog.html">Katalog</a></li>
+        <li><a href="tentangkami.html">Tentang Kami</a></li>
+        <li><a href="Bantuan.html">Bantuan</a></li>
+      </ul>
+    </nav>
+
+    <form class="search-wrapper" role="search" aria-label="Pencarian produk">
+      <input type="search" class="search-input" placeholder="Cari produk..." aria-label="Cari produk" name="search" autocomplete="off" />
+      <button type="submit" class="search-button" aria-label="Cari">
+        <img src="images/search.svg" alt="Icon pencarian" />
+      </button>
+    </form>
+
+    <div class="nav-icons">
+      <a href="keranjang.html" class="icon-link">
+        <img src="images/keranjang.svg" alt="Keranjang" />
+      </a>
+      <a href="profile.html" class="icon-link">
+        <img src="images/profile.svg" alt="Profil" />
+      </a>
+      <img src="images/hamburger.svg" alt="Menu" class="menu-icon" />
+    </div>
+  </header>
+
+  <script>
+    // 1. Deteksi Halaman Aktif Otomatis Berdasarkan URL
+    const currentUrl = window.location.href;
+    const navLinks = document.querySelectorAll('.nav-menu ul li a');
+
+    navLinks.forEach(link => {
+      if (currentUrl.includes(link.getAttribute('href'))) {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+
+    // 2. Tombol Hamburger Menu (Mobile)
+    const menuIcon = document.querySelector('.menu-icon');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (menuIcon && navMenu) {
+      menuIcon.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+    }
+
+    // 3. Fitur Mengetik & Menekan Enter/Tombol Cari
+    const searchForm = document.querySelector('.search-wrapper');
+    if (searchForm) {
+      const searchInput = searchForm.querySelector('.search-input');
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault(); 
+        const query = searchInput.value.trim();
+        
+        if (query) {
+          alert(`Mencari produk: "${query}"`);
+          // Jalur arah halaman katalog sesungguhnya:
+          // window.location.href = `Katalog.html?search=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+  </script>
+
+<section class="teks-kiri">
+     <p class="teks-kiri">Keranjang Saya</p>
+</section>
+
+<section class="produk-kebaya">
+  <div class="produk-grid">
+    <div class="produk-item">
+      <img src="images/putih.svg" alt="Kebaya Bali">
+      <h4>Pakaian Adat Kebaya Bali</h4>
+      <p>10rb pengunjung</p>
+      <h4>⭐ 4.5+</h4>
+      <span class="harga">Rp. 309.000</span>
+    </div>
+    <div class="produk-item">
+      <img src="images/merahpose.svg" alt="Kebaya Merah">
+      <h4>Pakaian Kebaya Merah</h4>
+      <p>10rb pengunjung</p>
+      <h4>⭐ 4.5+</h4>
+      <span class="harga">Rp. 295.000</span>
+    </div>
+   <div class="produk-item">
+      <img src="images/burgundy.svg" alt="Kebaya Merah">
+      <h4>Pakaian Kebaya Merah</h4>
+      <p>10rb pengunjung</p>
+      <h4>⭐ 4.5+</h4>
+      <span class="harga">Rp. 295.000</span>
+    </div>
+     <div class="produk-item">
+      <img src="images/hitam.svg" alt="Kebaya Merah">
+      <h4>Pakaian Kebaya Merah</h4>
+      <p>10rb pengunjung</p>
+      <h4>⭐ 4.5+</h4>
+      <span class="harga">Rp. 295.000</span>
+    </div>
+  </div>
+</section>
+<div class="lihat-produk-wrapper">
+  <button class="lihat-produk-btn">Hapus Dari Keranjang</button>
+</div>
+
+<footer class="site-footer" role="contentinfo" aria-label="Footer">
+  <div class="footer-grid">
+
+    <!-- Kolom 1: Logo & deskripsi -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="images/NADANE.png" alt="logo Nadane">
+      </div>
+      <small>
+        Nadane hadir untuk melestarikan keindahan pakaian adat Nusantara.
+        Dengan katalog online dan media edukasi, kami mengajak Anda mengenal dan mencintai warisan budaya Indonesia.
+      </small>
+    </div>
+
+    <!-- Kolom 2: Navigasi cepat -->
+    <div class="footer-col">
+      <h6>Navigasi Cepat</h6>
+      <a href="homepage.html">Beranda</a>
+      <a href="search">Pencarian</a>
+      <a href="Katalog.html">Katalog produk</a>
+      <a href="Login.html">Bergabung</a>
+      <a href="tentangkami.html">Tentang kami</a>
+      <a href="seller">Jadi Penjual</a>
+      <a href="Bantuan.html">Bantuan</a>
+    </div>
+
+     <!-- Kolom 3: Ikuti Kami -->
+    <div class="footer-col">
+      <h6>Ikuti Kami</h6>
+      <a href="https://wa.me/081234839603"><img src="images/wa.svg" alt="WhatsApp"> WhatsApp</a>
+      <a href="http://t.me/Najwarorowidari24RPLC"><img src="images/telegram.svg" alt="Telegram"> Telegram</a>
+      <a href="https://www.instagram.com/nmiyung"><img src="images/instagram.svg" alt="Instagram"> Instagram</a>
+      <a href="https://www.facebook.com/najwarorowidari"><img src="images/facebook.svg" alt="Facebook"> Facebook</a>
+    </div>
+
+    <!-- Kolom 4: Kontak -->
+    <div class="footer-col">
+      <h6>Kontak</h6>
+      <a href="https://wa.me/081234839603"><img src="images/telepon.svg" alt="telepon"> +6281234623303</a>
+      <a href="mailto:email@nrorowidari.com"><img src="images/email.svg" alt="email"> nadane@gmail.com</a>
+    </div>
+  </div>
+  
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    © 2025 Nadane. All rights reserved. &nbsp; | &nbsp;
+    <a href="#">Syarat & Ketentuan</a> &nbsp; | &nbsp;
+    <a href="#">Kebijakan Privasi</a>
+  </div>
+</footer>
+</body>
+</html>
+

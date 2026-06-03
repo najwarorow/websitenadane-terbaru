@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Penjual - Nadane</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    /* Pas dengan ukuran layar laptop tanpa scrollbar luar */
+    body { 
+      background-color: #f7f9fa; 
+      height: 100vh; 
+      overflow: hidden;
+    }
+    
+    /* PERBAIKAN UTAMA: Frame chat memenuhi seluruh layar laptop/desktop */
+    .chat-container { 
+      display: flex; 
+      flex-direction: column; 
+      width: 100vw;  /* 100% lebar layar browser */
+      height: 100vh; /* 100% tinggi layar browser */
+      background: white; 
+    }
+
+    /* Header Chat - Melebar penuh di atas */
+    .chat-header {
+      background: #832A2A; 
+      color: white; 
+      padding: 15px 24px;
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+    .btn-back-chat { color: white; text-decoration: none; font-size: 18px; }
+    
+    /* Foto profil penjual menggunakan gambar pakaian */
+    .seller-avatar-chat { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; background: white; }
+    .seller-status-chat h4 { font-size: 16px; font-weight: 600; }
+    .seller-status-chat span { font-size: 12px; color: #fcd34d; display: flex; align-items: center; gap: 5px; }
+
+    /* Area Pesan Chat - Mengambil sisa ruang tengah secara maksimal */
+    .chat-messages { 
+      flex: 1; 
+      padding: 24px; 
+      overflow-y: auto; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 15px; 
+    }
+    
+    /* Widget Produk Terkait */
+    .product-widget {
+      display: flex; gap: 12px; background: #fffbeb; border: 1px solid #fef3c7; padding: 12px; border-radius: 8px; margin-bottom: 10px; align-items: center;
+    }
+    .product-widget img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; }
+    .product-widget-info h5 { font-size: 14px; color: #111827; }
+    .product-widget-info p { font-size: 13px; color: #b45309; font-weight: 600; }
+
+    /* Balon Chat - Disesuaikan agar proporsional di layar lebar */
+    .msg { max-width: 60%; padding: 12px 18px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+    .msg.incoming { background: #f3f4f6; color: #111827; align-self: flex-start; border-top-left-radius: 2px; }
+    .msg.outgoing { background: #832A2A; color: white; align-self: flex-end; border-top-right-radius: 2px; }
+    .msg-time { display: block; font-size: 10px; margin-top: 5px; text-align: right; opacity: 0.7; }
+
+    /* Input Area - Pas menetap di paling bawah layar */
+    .chat-input-area { 
+      padding: 18px 24px; 
+      border-top: 1px solid #e5e7eb; 
+      display: flex; 
+      gap: 12px; 
+      align-items: center; 
+      background: white;
+      flex-shrink: 0;
+    }
+    .chat-input-area input { flex: 1; padding: 14px 24px; border: 1px solid #cbd5e1; border-radius: 25px; outline: none; font-size: 14px; transition: border-color 0.2s; }
+    .chat-input-area input:focus { border-color: #832A2A; }
+    .btn-send-chat { background: #832A2A; color: white; border: none; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .btn-send-chat:hover { background: #651f1f; }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-header">
+      <a href="javascript:history.back()" class="btn-back-chat"><i class="fa-solid fa-arrow-left"></i></a>
+      <img src="images/logodetailproduk.svg" alt="Avatar Toko" class="seller-avatar-chat" />
+      <div class="seller-status-chat">
+        <h4>Heritage Kebaya Official</h4>
+        <span><i class="fa-solid fa-circle" style="font-size: 8px; color: #22c55e;"></i> Online</span>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="product-widget">
+        <img src="images/krem2.jpg" alt="Produk" />
+        <div class="product-widget-info">
+          <h5>Menanyakan tentang: Kebaya Modern Premium</h5>
+          <p>Rp 350.000</p>
+        </div>
+      </div>
+
+      <div class="msg incoming">
+        Halo! Selamat datang di Heritage Kebaya. Ada yang bisa kami bantu mengenai produk Kebaya Modern Premium ini? 😊
+        <span class="msg-time">13:40</span>
+      </div>
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ketik pesan ke penjual..." autocomplete="off" required />
+      <button type="submit" class="btn-send-chat"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <script>
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if(!text) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      // Buat balon chat keluar baru
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'msg outgoing';
+      msgDiv.innerHTML = `${text}<span class="msg-time">${timeStr}</span>`;
+      
+      chatMessages.appendChild(msgDiv);
+      chatInput.value = '';
+      
+      // Auto scroll ke bawah
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+  </script>
+</body>
+</html>
